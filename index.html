@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title>DukaanAI | Smart Kirana Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div><strong>DukaanAI</strong><small>SMART STORE MANAGER</small></div>
+      </div>
+      <div class="store-chip"><span class="store-dot"></span><span>My Kirana Store</span><span class="tiny-tag">DEMO</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="products"><span>▤</span> Products</button>
+        <button class="nav-link" data-page="inventory"><span>▥</span> Inventory</button>
+        <button class="nav-link" data-page="billing"><span>＋</span> Billing & Sales</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-link" data-page="udhaar"><span>₹</span> Udhaar Khata</button>
+        <p class="nav-label second-label">INTELLIGENCE</p>
+        <button class="nav-link" data-page="assistant"><span>✧</span> DukaanAI Assistant <i class="new-dot"></i></button>
+        <button class="nav-link" data-page="analytics"><span>▧</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span>✦</span><strong>Your shop, made smarter.</strong><small>Simple tools for everyday business.</small></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="profile"><div class="avatar">S</div><div><strong>Store Owner</strong><small>Merchant account</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Store active</span><button class="icon-button" id="quickAdd" title="Add product">＋</button><div class="top-avatar">S</div></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><p class="eyebrow">THURSDAY, YOUR BUSINESS AT A GLANCE</p><h1>Good day, Shop Owner <span>✦</span></h1><p class="subheading">Here's what's happening at your store today.</p></div><button class="primary-btn" data-go="billing">＋ Create new sale</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Today's sales</span><span class="stat-icon green">₹</span></div><h2 id="statSales">₹0</h2><small class="positive">Live from recorded sales</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Estimated profit</span><span class="stat-icon purple">↗</span></div><h2 id="statProfit">₹0</h2><small>Based on purchase cost</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Total products</span><span class="stat-icon orange">▤</span></div><h2 id="statProducts">0</h2><small>Products in your catalogue</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Low stock items</span><span class="stat-icon red">!</span></div><h2 id="statLow">0</h2><small>Products need attention</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel sales-panel"><div class="panel-heading"><div><h3>Sales overview</h3><p>Your recent store performance</p></div><span class="select-label">Last 7 days</span></div><div class="chart" id="salesChart"><div class="chart-y"><span>₹5k</span><span>₹3k</span><span>₹1k</span><span>₹0</span></div><div class="chart-bars"><div class="bar-column"><i style="height:34%"></i><small>Mon</small></div><div class="bar-column"><i style="height:55%"></i><small>Tue</small></div><div class="bar-column"><i style="height:42%"></i><small>Wed</small></div><div class="bar-column"><i style="height:72%"></i><small>Thu</small></div><div class="bar-column"><i style="height:49%"></i><small>Fri</small></div><div class="bar-column"><i style="height:85%"></i><small>Sat</small></div><div class="bar-column"><i style="height:61%"></i><small>Sun</small></div></div></div><p class="chart-note">Illustrative weekly activity. Record sales to build your store history.</p></article>
+            <article class="panel alert-panel"><div class="panel-heading"><div><h3>Needs attention</h3><p>Keep your store running smoothly</p></div><span class="alert-count" id="alertCount">0</span></div><div id="lowStockList" class="attention-list"></div><button class="text-btn" data-go="inventory">View inventory →</button></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p>Your latest recorded sales</p></div><button class="text-btn" data-go="billing">View all →</button></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>ITEMS</th><th>PAYMENT</th><th>AMOUNT</th></tr></thead><tbody id="recentSales"><tr><td colspan="4" class="empty-cell">No sales recorded yet. Create your first sale.</td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-products">
+          <div class="page-heading"><div><p class="eyebrow">YOUR CATALOGUE</p><h1>Products</h1><p class="subheading">Manage everything your store sells.</p></div><button class="primary-btn" id="showProductForm">＋ Add product</button></div>
+          <div class="panel form-panel hidden" id="productFormPanel"><div class="panel-heading"><div><h3>Add a product</h3><p>Enter product and pricing details.</p> <div class="voice-row">
+  <select id="voiceLanguage">
+    <option value="hi-IN">हिंदी (Hindi)</option>
+    <option value="en-IN">English</option>
+  </select>
+
+  <button type="button" class="voice-btn" id="voiceProductBtn">
+    🎤 Add product by voice
+  </button>
+
+  <span id="voiceStatus">Choose a language and speak.</span>
+          </div></div><button class="close-btn" id="closeProductForm">×</button></div><form id="productForm" class="input-grid"><label>Product name<input id="productName" required placeholder="e.g. Rice 1 kg"></label><label>Category<input id="productCategory" placeholder="e.g. Grocery"></label><label>Purchase price (₹)<input id="purchasePrice" type="number" min="0" step="0.01" required placeholder="40"></label><label>Selling price (₹)<input id="sellingPrice" type="number" min="0" step="0.01" required placeholder="50"></label><label>Quantity<input id="productQty" type="number" min="0" required placeholder="20"></label><label>Low-stock limit<input id="productLimit" type="number" min="0" value="5"></label><button class="primary-btn form-submit" type="submit">Save product</button></form></div>
+          <div class="panel"><div class="toolbar"><input class="search-input" id="productSearch" placeholder="⌕  Search products..."><span class="muted" id="productCount">0 products</span></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>BUY PRICE</th><th>SELL PRICE</th><th>STOCK</th><th>STATUS</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-inventory">
+          <div class="page-heading"><div><p class="eyebrow">STOCK CONTROL</p><h1>Inventory</h1><p class="subheading">Know what is available and what needs restocking.</p></div><button class="primary-btn" data-go="products">＋ Add stock / product</button></div>
+          <div class="stats-grid compact-stats"><article class="stat-card"><span>Total SKUs</span><h2 id="invTotal">0</h2></article><article class="stat-card"><span>In stock</span><h2 id="invHealthy">0</h2></article><article class="stat-card"><span>Low stock</span><h2 id="invLow">0</h2></article><article class="stat-card"><span>Out of stock</span><h2 id="invOut">0</h2></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Stock status</h3><p>Products at or below their low-stock limit need attention.</p></div></div><div id="inventoryList" class="inventory-list"></div></article>
+        </section>
+
+        <section class="page" id="page-billing">
+          <div class="page-heading"><div><p class="eyebrow">POINT OF SALE</p><h1>Billing & Sales</h1><p class="subheading">Create a sale and automatically update stock.</p></div></div>
+          <div class="billing-layout"><article class="panel"><div class="panel-heading"><div><h3>New sale</h3><p>Select products and quantities.</p></div></div><input class="search-input full-input" id="billSearch" placeholder="⌕  Find a product..."><div id="billProducts" class="bill-products"></div></article><article class="panel cart-panel"><div class="panel-heading"><div><h3>Current bill</h3><p id="cartCount">0 items</p></div></div><div id="cartItems" class="cart-items"><p class="empty-cell">Your cart is empty.</p></div><div class="bill-total"><span>Total amount</span><strong id="cartTotal">₹0.00</strong></div><label class="field-label">Payment method<select id="paymentMethod"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit (Udhaar)</option></select></label><label class="field-label">Customer name (optional)<input id="billCustomer" placeholder="Customer name"></label><button class="primary-btn full-btn" id="completeSale">Complete sale</button></article></div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Sales history</h3><p>Recorded transactions on this device.</p></div></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>CUSTOMER</th><th>ITEMS</th><th>PAYMENT</th><th>TOTAL</th></tr></thead><tbody id="salesHistory"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-customers">
+          <div class="page-heading"><div><p class="eyebrow">PEOPLE WHO SHOP WITH YOU</p><h1>Customers</h1><p class="subheading">Keep customer details and purchase relationships organized.</p></div><button class="primary-btn" id="addCustomerBtn">＋ Add customer</button></div>
+          <div class="panel form-panel hidden" id="customerFormPanel"><form id="customerForm" class="input-grid"><label>Customer name<input id="customerName" required placeholder="Full name"></label><label>Phone number<input id="customerPhone" placeholder="Phone number"></label><button class="primary-btn form-submit" type="submit">Save customer</button></form></div>
+          <article class="panel"><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>TOTAL PURCHASES</th><th>OUTSTANDING</th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-udhaar">
+          <div class="page-heading"><div><p class="eyebrow">CUSTOMER CREDIT LEDGER</p><h1>Udhaar Khata</h1><p class="subheading">Track credit given and payments received.</p></div></div>
+          <div class="stats-grid compact-stats"><article class="stat-card"><span>Total outstanding</span><h2 id="udhaarTotal">₹0</h2></article><article class="stat-card"><span>Customers with balance</span><h2 id="udhaarPeople">0</h2></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Credit accounts</h3><p>Credit sales appear here automatically.</p></div></div><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>OUTSTANDING</th><th>ACTION</th></tr></thead><tbody id="udhaarRows"></tbody></table></div></article>
+        </section>
+
+        <section class="page" id="page-assistant">
+          <div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS COPILOT</p><h1>DukaanAI Assistant <span>✦</span></h1><p class="subheading">Ask questions about your store in simple language.</p></div><span class="ai-badge">✦ AI DEMO</span></div>
+          <div class="assistant-layout"><article class="panel chat-panel"><div class="chat-header"><div class="ai-orb">✦</div><div><strong>DukaanAI</strong><small><i></i> Demo assistant ready</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Namaste! I'm your DukaanAI business assistant. I can help you understand your sales, stock and store activity. What would you like to know?</div></div><div class="suggestions"><button data-prompt="How much stock is low?">Low stock?</button><button data-prompt="Show today's sales">Today's sales</button><button data-prompt="Which product should I restock?">Restock advice</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask something about your shop..." autocomplete="off"><button type="submit">↑</button></form><p class="chat-disclaimer">Demo mode uses your locally saved store data. Connect a secure AI backend for Gemini responses.</p></article><aside class="panel assistant-side"><h3>Things you can ask</h3><div class="prompt-item">✦ <span>How much did I sell today?</span></div><div class="prompt-item">✦ <span>Which items are running low?</span></div><div class="prompt-item">✦ <span>How can I improve my sales?</span></div><div class="prompt-item">✦ <span>What should I restock?</span></div></aside></div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><p class="eyebrow">UNDERSTAND YOUR BUSINESS</p><h1>Analytics & Reports</h1><p class="subheading">A simple view of your recorded store performance.</p></div></div>
+          <div class="stats-grid"><article class="stat-card"><span>Total recorded sales</span><h2 id="anaSales">₹0</h2></article><article class="stat-card"><span>Estimated gross profit</span><h2 id="anaProfit">₹0</h2></article><article class="stat-card"><span>Transactions</span><h2 id="anaTransactions">0</h2></article><article class="stat-card"><span>Units in stock</span><h2 id="anaUnits">0</h2></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3>Best-selling products</h3><p>Based on recorded sales in this demo.</p></div></div><div id="bestSellers" class="inventory-list"></div></article>
+          <article class="panel insight-panel"><span class="ai-badge">✦ STORE INSIGHT</span><h3 id="insightTitle">Your business insights will appear here</h3><p id="insightText">Record a few sales to see useful summaries based on your store activity.</p></article>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Manage your demo store experience.</p></div></div>
+          <article class="panel settings-panel"><h3>Store profile</h3><label class="field-label">Store name<input id="storeName" value="My Kirana Store"></label><label class="field-label">Preferred language<select><option>English</option><option>Hindi</option></select></label><button class="primary-btn" id="saveSettings">Save settings</button><hr><h3>Demo data</h3><p class="muted">Reset the sample products and transactions on this device.</p><button class="danger-btn" id="resetData">Reset demo data</button></article>
+        </section>
+        <footer class="footer">DukaanAI <span>•</span> Built for local businesses <span>•</span> Hackathon demo</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
