@@ -205,7 +205,23 @@ function renderProducts(){
     });
   });
 }
+// SHOW AND HIDE PRODUCT FORM
 
+const showProductButton = document.getElementById("showProductForm");
+const productFormPanel = document.getElementById("productFormPanel");
+const closeProductButton = document.getElementById("closeProductForm");
+
+if (showProductButton && productFormPanel) {
+  showProductButton.addEventListener("click", () => {
+    productFormPanel.classList.remove("hidden");
+  });
+}
+
+if (closeProductButton && productFormPanel) {
+  closeProductButton.addEventListener("click", () => {
+    productFormPanel.classList.add("hidden");
+  });
+}
 // BILINGUAL VOICE PRODUCT ENTRY
 
 const voiceButton = document.getElementById("voiceProductBtn");
