@@ -65,3 +65,10 @@ Category: AI for Local Business & Commerce
 💡 Vision
 
 To make smart business management accessible to every local shop owner through simple technology and AI.
+## 🌐 Live Demo
+
+https://shop-ai-s8r8.onrender.com
+
+## 📂 Source Code
+
+https://github.com/workbaset-cyber/Shop-AI.git
