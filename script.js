@@ -353,37 +353,69 @@ async function interpretVoiceProduct(spokenText) {
   }
 }
 
-document.getElementById("productForm").addEventListener("submit",e=>{
+
+document.getElementById("productForm").addEventListener("submit", e => {
   e.preventDefault();
 
-  const name=document.getElementById("productName").value.trim();
-  const buy=Number(document.getElementById("purchasePrice").value);
-  const sell=Number(document.getElementById("sellingPrice").value);
-  const qty=Number(document.getElementById("productQty").value);
-  const limit=Number(document.getElementById("productLimit").value||5);
+  const name = document.getElementById("productName").value.trim();
+  const buy = Number(document.getElementById("purchasePrice").value);
+  const sell = Number(document.getElementById("sellingPrice").value);
+  const qty = Number(document.getElementById("productQty").value);
+  const limit = Number(document.getElementById("productLimit").value || 5);
+  const category =
+    document.getElementById("productCategory").value.trim() || "General";
 
-  if(!name||buy<0||sell<0||qty<0){
+  if (!name || buy < 0 || sell < 0 || qty <= 0 ||
+      !Number.isFinite(buy) || !Number.isFinite(sell) ||
+      !Number.isFinite(qty) || !Number.isFinite(limit)) {
     toast("Please enter valid product details.");
     return;
   }
 
-  data.products.push({
-    id:Date.now(),
-    name,
-    category:document.getElementById("productCategory").value.trim()||"General",
-    buy,
-    sell,
-    qty,
-    limit
-  });
+  const existing = data.products.find(
+    p => p.name.trim().toLowerCase() === name.toLowerCase()
+  );
+
+  if (existing) {
+    const confirmed = confirm(
+      `${name} already exists.\n\n` +
+      `Old purchase price: ${money(existing.buy)}\n` +
+      `New purchase price: ${money(buy)}\n\n` +
+      `Old selling price: ${money(existing.sell)}\n` +
+      `New selling price: ${money(sell)}\n\n` +
+      `Add ${qty} units to existing stock and update prices?`
+    );
+
+    if (!confirmed) return;
+
+    existing.qty += qty;
+    existing.buy = buy;
+    existing.sell = sell;
+    existing.limit = limit;
+    existing.category = category;
+
+    toast("Existing product stock and prices updated.");
+  } else {
+    data.products.push({
+      id: Date.now(),
+      name,
+      category,
+      buy,
+      sell,
+      qty,
+      limit
+    });
+
+    toast("New product added successfully.");
+  }
 
   e.target.reset();
-  document.getElementById("productLimit").value=5;
+  document.getElementById("productLimit").value = 5;
   document.getElementById("productFormPanel").classList.add("hidden");
 
   saveData();
-  toast("Product added successfully.");
 });
+
 
 function renderInventory(){
   const low=lowProducts().length;
