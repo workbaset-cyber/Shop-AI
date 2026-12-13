@@ -150,6 +150,7 @@ function renderDashboard(){
     :'<tr><td colspan="4" class="empty-cell">No sales recorded yet. Create your first sale.</td></tr>';
 }
 
+
 function renderProducts(){
   const q=(document.getElementById("productSearch").value||"").toLowerCase();
 
@@ -173,20 +174,38 @@ function renderProducts(){
             ${p.qty===0?"Out of stock":p.qty<=p.limit?"Low stock":"In stock"}
           </span>
         </td>
+        <td>
+          <button class="delete-product-btn"
+            data-product-id="${p.id}">
+            Delete
+          </button>
+        </td>
       </tr>
     `).join("")
-    :'<tr><td colspan="6" class="empty-cell">No matching products found.</td></tr>';
+    :'<tr><td colspan="7" class="empty-cell">No matching products found.</td></tr>';
+
+  document.querySelectorAll(".delete-product-btn").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const id=button.dataset.productId;
+      const product=data.products.find(p=>String(p.id)===id);
+
+      if(!product) return;
+
+      if(!confirm(`Delete ${product.name} from inventory?`)) return;
+
+      data.products=data.products.filter(p=>String(p.id)!==id);
+
+      saveData();
+      renderProducts();
+      renderDashboard();
+      renderBilling();
+      renderAnalytics();
+
+      toast("Product deleted successfully!");
+    });
+  });
 }
 
-document.getElementById("productSearch").addEventListener("input",renderProducts);
-
-document.getElementById("showProductForm").addEventListener("click",()=>
-  document.getElementById("productFormPanel").classList.remove("hidden")
-);
-
-document.getElementById("closeProductForm").addEventListener("click",()=>
-  document.getElementById("productFormPanel").classList.add("hidden")
-);
 // BILINGUAL VOICE PRODUCT ENTRY
 
 const voiceButton = document.getElementById("voiceProductBtn");
