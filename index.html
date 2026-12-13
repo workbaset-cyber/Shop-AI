@@ -12,9 +12,9 @@
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-mark">D</div>
-        <div><strong>DukaanAI</strong><small>SMART STORE MANAGER</small></div>
+        <div><strong>DukaanAI</strong><small>AI-POWERED STORE MANAGER</small></div>
       </div>
-      <div class="store-chip"><span class="store-dot"></span><span>My Kirana Store</span><span class="tiny-tag">DEMO</span></div>
+      <div class="store-chip"><span class="store-dot"></span><span>My Kirana Store</span><span class="tiny-tag">ACTIVE</span></div>
       <p class="nav-label">WORKSPACE</p>
       <nav class="nav-menu">
         <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
@@ -99,22 +99,22 @@
         </section>
 
         <section class="page" id="page-assistant">
-          <div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS COPILOT</p><h1>DukaanAI Assistant <span>✦</span></h1><p class="subheading">Ask questions about your store in simple language.</p></div><span class="ai-badge">✦ AI DEMO</span></div>
-          <div class="assistant-layout"><article class="panel chat-panel"><div class="chat-header"><div class="ai-orb">✦</div><div><strong>DukaanAI</strong><small><i></i> Demo assistant ready</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Namaste! I'm your DukaanAI business assistant. I can help you understand your sales, stock and store activity. What would you like to know?</div></div><div class="suggestions"><button data-prompt="How much stock is low?">Low stock?</button><button data-prompt="Show today's sales">Today's sales</button><button data-prompt="Which product should I restock?">Restock advice</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask something about your shop..." autocomplete="off"><button type="submit">↑</button></form><p class="chat-disclaimer">Demo mode uses your locally saved store data. Connect a secure AI backend for Gemini responses.</p></article><aside class="panel assistant-side"><h3>Things you can ask</h3><div class="prompt-item">✦ <span>How much did I sell today?</span></div><div class="prompt-item">✦ <span>Which items are running low?</span></div><div class="prompt-item">✦ <span>How can I improve my sales?</span></div><div class="prompt-item">✦ <span>What should I restock?</span></div></aside></div>
+          <div class="page-heading"><div><p class="eyebrow">YOUR BUSINESS COPILOT</p><h1>DukaanAI Assistant <span>✦</span></h1><p class="subheading">Ask questions about your store in simple language.</p></div><span class="ai-badge">✦ GEMINI AI</span></div>
+          <div class="assistant-layout"><article class="panel chat-panel"><div class="chat-header"><div class="ai-orb">✦</div><div><strong>DukaanAI</strong><small><i></i> Gemini powered assistant</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Namaste! I'm your DukaanAI business assistant. I can help you understand your sales, stock and store activity. What would you like to know?</div></div><div class="suggestions"><button data-prompt="How much stock is low?">Low stock?</button><button data-prompt="Show today's sales">Today's sales</button><button data-prompt="Which product should I restock?">Restock advice</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask something about your shop..." autocomplete="off"><button type="submit">↑</button></form><p class="chat-disclaimer">AI responses are powered by Gemini using the store information you provide. Store records are saved locally on this device.</p></article><aside class="panel assistant-side"><h3>Things you can ask</h3><div class="prompt-item">✦ <span>How much did I sell today?</span></div><div class="prompt-item">✦ <span>Which items are running low?</span></div><div class="prompt-item">✦ <span>How can I improve my sales?</span></div><div class="prompt-item">✦ <span>What should I restock?</span></div></aside></div>
         </section>
 
         <section class="page" id="page-analytics">
           <div class="page-heading"><div><p class="eyebrow">UNDERSTAND YOUR BUSINESS</p><h1>Analytics & Reports</h1><p class="subheading">A simple view of your recorded store performance.</p></div></div>
           <div class="stats-grid"><article class="stat-card"><span>Total recorded sales</span><h2 id="anaSales">₹0</h2></article><article class="stat-card"><span>Estimated gross profit</span><h2 id="anaProfit">₹0</h2></article><article class="stat-card"><span>Transactions</span><h2 id="anaTransactions">0</h2></article><article class="stat-card"><span>Units in stock</span><h2 id="anaUnits">0</h2></article></div>
-          <article class="panel"><div class="panel-heading"><div><h3>Best-selling products</h3><p>Based on recorded sales in this demo.</p></div></div><div id="bestSellers" class="inventory-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>Best-selling products</h3><p>Based on your recorded sales.</p></div></div><div id="bestSellers" class="inventory-list"></div></article>
           <article class="panel insight-panel"><span class="ai-badge">✦ STORE INSIGHT</span><h3 id="insightTitle">Your business insights will appear here</h3><p id="insightText">Record a few sales to see useful summaries based on your store activity.</p></article>
         </section>
 
         <section class="page" id="page-settings">
-          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Manage your demo store experience.</p></div></div>
-          <article class="panel settings-panel"><h3>Store profile</h3><label class="field-label">Store name<input id="storeName" value="My Kirana Store"></label><label class="field-label">Preferred language<select><option>English</option><option>Hindi</option></select></label><button class="primary-btn" id="saveSettings">Save settings</button><hr><h3>Demo data</h3><p class="muted">Reset the sample products and transactions on this device.</p><button class="danger-btn" id="resetData">Reset demo data</button></article>
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><p class="subheading">Manage your store preferences .</p></div></div>
+          <article class="panel settings-panel"><h3>Store profile</h3><label class="field-label">Store name<input id="storeName" value="My Kirana Store"></label><label class="field-label">Preferred language<select><option>English</option><option>Hindi</option></select></label><button class="primary-btn" id="saveSettings">Save settings</button><hr><h3>Sample data</h3><p class="muted">Reset the sample products and transactions on this device.</p><button class="danger-btn" id="resetData">Reset sample data</button></article>
         </section>
-        <footer class="footer">DukaanAI <span>•</span> Built for local businesses <span>•</span> Hackathon demo</footer>
+        <footer class="footer">DukaanAI <span>•</span> Built for local businesses <span>•</span></footer>
       </div>
     </main>
   </div>
