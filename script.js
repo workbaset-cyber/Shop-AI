@@ -47,7 +47,11 @@ function escapeHTML(value){
     "'":"&#39;"
   }[c]));
 }
-
+function formatChatText(value) {
+  return escapeHTML(value)
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
+}
 function toast(message){
   const el=document.getElementById("toast");
   el.textContent=message;
@@ -781,8 +785,8 @@ async function sendChat(text) {
       throw new Error(result.error || "Gemini request failed.");
     }
 
-    waitingBubble.textContent =
-      result.reply || "I could not generate a reply.";
+    waitingBubble.innerHTML =
+  formatChatText(result.reply || "I could not generate a reply.");
 
   } catch (error) {
     waitingBubble.textContent =
