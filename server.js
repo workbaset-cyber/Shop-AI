@@ -116,11 +116,14 @@ Return this JSON structure:
       productName: String(product.productName),
       category: categories.includes(product.category) ? product.category : "Other",
       quantity: Number(product.quantity),
-      purchasePrice: Number.isFinite(Number(product.purchasePrice))
-        ? Number(product.purchasePrice) : null,
-      sellingPrice: Number.isFinite(Number(product.sellingPrice))
-        ? Number(product.sellingPrice) : null
-    });
+    purchasePrice:
+  product.purchasePrice != null && product.purchasePrice !== ""
+    ? Number(product.purchasePrice) : null,
+
+sellingPrice:
+  product.sellingPrice != null && product.sellingPrice !== ""
+    ? Number(product.sellingPrice) : null
+});
 
   } catch (error) {
     console.error("Voice route error:", error.message);
