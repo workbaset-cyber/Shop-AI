@@ -422,6 +422,24 @@ function addToCart(id){
   renderCart();
 }
 
+function renderSalesHistory() {
+  const history = document.getElementById("salesHistory");
+
+  if (!history) return;
+
+  history.innerHTML = data.sales.length
+    ? [...data.sales].reverse().map(s => `
+        <tr>
+          <td>${new Date(s.date).toLocaleString("en-IN")}</td>
+          <td>${escapeHTML(s.customer || "Walk-in")}</td>
+          <td>${(s.items || []).reduce((sum, item) => sum + Number(item.qty || 0), 0)}</td>
+          <td>${escapeHTML(s.payment || "Cash")}</td>
+          <td>${money(s.total)}</td>
+        </tr>
+      `).join("")
+    : '<tr><td colspan="5" class="empty-cell">No sales recorded yet.</td></tr>';
+}
+
 function changeCart(id,delta){
   const line=data.cart.find(x=>x.id===id);
   const p=data.products.find(x=>x.id===id);
@@ -818,6 +836,7 @@ document.getElementById("resetData").addEventListener("click",()=>{
     localStorage.removeItem(STORAGE_KEY);
     saveData();
     renderBilling();
+    renderSalesHistory();
     toast("Demo data reset.");
   }
 });
